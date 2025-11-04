@@ -1,0 +1,397 @@
+### Rascunho HTML + CSS com navegação, botões flutuantes, contato WhatsApp e footer com Google Maps
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOTH - Portfólio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #000;
+      --text: #fff;
+      --metal: #d4af37; /* dourado metálico */
+      --panel: #111;
+      --line: #333;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navegação fixa (topo) */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 64px;
+      backdrop-filter: blur(6px);
+      background: rgba(0,0,0,0.6);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 1000;
+    }
+    .nav .brand {
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--metal);
+    }
+    .nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+    }
+    .nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 8px 10px;
+      border-radius: 4px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .nav a:hover { color: var(--metal); background: rgba(212,175,55,0.08); }
+    .nav .cta {
+      border: 1px solid var(--metal);
+      color: var(--metal);
+    }
+    .nav .cta:hover {
+      background: var(--metal);
+      color: #000;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding-top: 64px; /* espaço para a nav fixa */
+    }
+
+    /* Logo vibrando (efeito caixa de som) */
+    header h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      letter-spacing: 4px;
+      color: var(--metal);
+      position: relative;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { text-shadow: 0 0 6px var(--metal), 0 0 12px var(--metal); transform: scale(1); }
+      50% { text-shadow: 0 0 24px var(--metal), 0 0 48px var(--metal); transform: scale(1.05); }
+      100% { text-shadow: 0 0 6px var(--metal), 0 0 12px var(--metal); transform: scale(1); }
+    }
+
+    header p {
+      margin: 18px 0;
+      font-size: 1.1rem;
+      max-width: 680px;
+    }
+
+    header .hero-cta {
+      margin-top: 24px;
+      padding: 12px 24px;
+      border: 2px solid var(--metal);
+      background: transparent;
+      color: var(--metal);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    header .hero-cta:hover { background: var(--metal); color: #000; }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--metal);
+      text-align: center;
+    }
+
+    /* Ondas sonoras animadas (portfólio) */
+    .sound-waves {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 4px;
+      height: 60px;
+      margin: 30px 0;
+    }
+    .sound-waves span {
+      display: block;
+      width: 6px;
+      background: var(--metal);
+      border-radius: 3px;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+    .sound-waves span:nth-child(1) { animation-delay: 0s; height: 20px; }
+    .sound-waves span:nth-child(2) { animation-delay: 0.2s; height: 35px; }
+    .sound-waves span:nth-child(3) { animation-delay: 0.4s; height: 50px; }
+    .sound-waves span:nth-child(4) { animation-delay: 0.6s; height: 35px; }
+    .sound-waves span:nth-child(5) { animation-delay: 0.8s; height: 20px; }
+    @keyframes bounce { 0%,100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+
+    .portfolio .samples {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .portfolio .sample {
+      background: var(--panel);
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .services ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .services li {
+      background: var(--panel);
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    form .full { grid-column: 1 / -1; }
+    form input, form textarea, form select {
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--text);
+    }
+    form button {
+      grid-column: 1 / -1;
+      padding: 12px;
+      border: none;
+      background: var(--metal);
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    form button:hover { background: #fff; color: #000; }
+
+    /* Botões flutuantes (canto inferior direito) */
+    .float-buttons {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 1000;
+    }
+    .float-buttons a, .float-buttons button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      background: rgba(212,175,55,0.12);
+      color: var(--metal);
+      border: 1px solid var(--metal);
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+    .float-buttons a:hover, .float-buttons button:hover {
+      background: var(--metal);
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+    footer .map {
+      max-width: 1100px;
+      margin: 0 auto 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    footer .credit {
+      margin-top: 12px;
+      color: #bbb;
+    }
+    footer .credit a {
+      color: var(--metal);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(212,175,55,0.5);
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .nav ul { display: none; } /* simplificação: esconde menu em mobile no rascunho */
+      form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegação -->
+  <nav class="nav">
+    <div class="brand">TOTH</div>
+    <ul>
+      <li><a href="#hero">Início</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#contato" class="cta">Peça sua letra</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <header id="hero">
+    <h1>TOTH</h1>
+    <p>Transformando sentimentos em música e poesia</p>
+    <button class="hero-cta" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Peça sua letra</button>
+  </header>
+
+  <!-- Sobre -->
+  <section id="sobre" class="about">
+    <h2>Sobre</h2>
+    <p style="text-align:center; max-width:800px; margin:0 auto;">
+      Minha arte é transformar conexões, laços e sentimentos em música e poesia.
+      Um presente único, eterno, que toca a alma.
+    </p>
+  </section>
+
+  <!-- Portfólio -->
+  <section id="portfolio" class="portfolio">
+    <h2>Portfólio</h2>
+
+    <div class="sound-waves">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="samples">
+      <div class="sample">Trecho de letra 1</div>
+      <div class="sample">Trecho de letra 2</div>
+      <div class="sample">Trecho de letra 3</div>
+      <div class="sample">Trecho de letra 4</div>
+    </div>
+
+    <div style="margin-top:40px; text-align:center;">
+      <iframe width="560" height="315"
+        src="https://www.youtube.com/embed/videoseries?list=PLI_BUtzgq60UNEQXRgT4fKNaUUSdT8WMi"
+        title="YouTube playlist" frameborder="0" allowfullscreen
+        style="max-width:100%; border:1px solid var(--line); border-radius:8px;"></iframe>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section id="servicos" class="services">
+    <h2>Serviços</h2>
+    <ul>
+      <li>Letras personalizadas para casamentos</li>
+      <li>Letras para aniversários</li>
+      <li>Letras para empresas</li>
+      <li>Letras para namorados e ocasiões especiais</li>
+      <li>Revisão de letras existentes</li>
+      <li>Consultoria criativa</li>
+    </ul>
+  </section>
+
+  <!-- Pré-briefing / Contato -->
+  <section id="contato" class="contact">
+    <h2>Pré-briefing</h2>
+    <form>
+      <input type="text" placeholder="Nome" required>
+      <input type="email" placeholder="Email" required>
+      <input type="text" placeholder="Tipo de ocasião" required>
+      <select>
+        <option value="">Estilo musical</option>
+        <option>Sertanejo</option>
+        <option>Pop</option>
+        <option>MPB</option>
+        <option>Rap</option>
+        <option>Gospel</option>
+        <option>Outro</option>
+      </select>
+      <textarea class="full" rows="5" placeholder="Mensagem, referências e ideias iniciais"></textarea>
+      <button type="submit">Enviar briefing</button>
+    </form>
+  </section>
+
+  <!-- Botões flutuantes -->
+  <div class="float-buttons">
+    <a href="https://wa.me/5599999999999?text=Olá%20Toth,%20quero%20uma%20letra%20personalizada"
+       aria-label="Contato via WhatsApp" target="_blank" rel="noopener">
+      WhatsApp
+    </a>
+    <button type="button" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">
+      Solicitar letra
+    </button>
+    <a href="#portfolio">Ver portfólio</a>
+  </div>
+
+  <!-- Rodapé com mapa -->
+  <footer>
+    <div class="map">
+      <!-- Substitua o src pelo endereço real do cliente no Google Maps -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.689214620332!2d-46.63338232451897!3d-23.57931387878357!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c9c2b1f0d7%3A0x7f5c7f7b8f5d6a9!2sEndereço%20Exemplo!5e0!3m2!1spt-BR!2sBR!4v1700000000000"
+        width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Endereço no Google Maps"></iframe>
+    </div>
+
+    <p class="credit">
+      projeto desenvolvido por <a>Yan Menephyl Settings dev</a> , todos os direitos reservados
+    </p>
+  </footer>
+
+  <script>
+    // Rolagem suave para âncoras da navegação
+    document.querySelectorAll('.nav a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
+```
+
+#### Observações rápidas
+- Substitua o número do WhatsApp em `https://wa.me/5599999999999` pelo contato real do cliente.
+- Troque o `iframe` do Google Maps pelo embed do endereço real do cliente.
+- O menu mobile foi simplificado (esconde a lista). Podemos adicionar um menu hambúrguer depois.
+- Mantive o estilo minimalista preto + metálico com animações sutis para reforçar a identidade sonora.
